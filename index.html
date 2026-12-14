@@ -138,9 +138,11 @@ footer{text-align:center;padding:72px 16px 48px}
 footer p{color:var(--ash);margin-top:40px;font-size:14px}
 </style>
 <footer>
+  <div class="yo"><img src="esteban.webp" width="385" height="1100" loading="lazy" alt="Esteban Muñoz de traje, con el pulgar arriba"></div>
+  <div class="txt">
   <h2>¿Hablamos de tu proyecto?</h2>
   <div class="cta"><a class="pill" href="https://wa.me/573017187487?text=Hola%20Esteban%2C%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
-  <p>Esteban Muñoz · 301 718 7487</p>
+  <p>Esteban Muñoz · 301 718 7487</p></div>
 </footer>
 
 <script>
@@ -208,6 +210,11 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   });
 }
 </script>
+<style>
+.yo img{display:block;margin:0 auto 32px;width:auto;height:min(520px,70vh);max-width:100%;object-fit:contain;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+@media(min-width:760px){footer{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;max-width:1020px;margin:auto}.yo img{margin-bottom:0}}
+footer::before{content:none}.yo{position:relative;isolation:isolate}.yo::before{content:"";position:absolute;z-index:-1;left:50%;top:4%;width:min(340px,88vw);height:86%;transform:translateX(-50%);background:var(--blue);animation:morph 8s ease-in-out infinite alternate}
+</style>
 <style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}</style>
 </body>
 </html>
