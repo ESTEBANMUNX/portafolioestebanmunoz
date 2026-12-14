@@ -185,6 +185,29 @@ nav .pill::after{overflow:visible}
 nav .pill::after{inset:auto;left:0;top:100%}
 nav .pill:hover::after{top:-12px}
 </style>
+<style>
+.kt .w{display:inline-block;white-space:nowrap}
+.kt .c{display:inline-block;opacity:0;transform:translateY(.7em) rotate(8deg) scale(.9);filter:blur(8px);transform-origin:0 100%;transition:opacity .5s var(--out),transform .7s var(--out),filter .5s var(--out);transition-delay:calc(var(--i)*30ms)}
+.kt.on .c{opacity:1;transform:none;filter:none}
+.kt.sm:not(.on) .c{transform:translateY(.5em);filter:blur(4px);transition-delay:calc(var(--i)*45ms)}
+@media(hover:hover){.kt:not(.sm).on .c{transition:transform .35s var(--out),opacity .5s,filter .5s;transition-delay:0s}.kt:not(.sm).on .c:hover{transform:translateY(-.08em) scale(1.06);color:var(--link)}.white .kt.on .c:hover{color:var(--blue)}}
+</style>
+<script>
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const k=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');k.unobserve(e.target)}}),{threshold:.2});
+  document.querySelectorAll('h1,h2,.hero p,.lead').forEach(el=>{
+    const t=el.textContent.trim(),sm=!/^H/.test(el.tagName);let i=0;
+    el.setAttribute('aria-label',t);el.textContent='';
+    t.split(/\s+/).forEach((w,wi,a)=>{
+      const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');
+      if(sm){const c=document.createElement('span');c.className='c';c.style.setProperty('--i',i++);c.textContent=w;s.appendChild(c)}
+      else Array.from(w).forEach(ch=>{const c=document.createElement('span');c.className='c';c.style.setProperty('--i',i++);c.textContent=ch;s.appendChild(c)});
+      el.appendChild(s);if(wi<a.length-1)el.appendChild(document.createTextNode(' '));
+    });
+    el.classList.add('kt');if(sm)el.classList.add('sm');k.observe(el);
+  });
+}
+</script>
 <style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}</style>
 </body>
 </html>
